@@ -1,0 +1,152 @@
+{
+  "dataset": {
+    "original_rows": 5572,
+    "original_ham": 4825,
+    "original_spam": 747,
+    "duplicates_removed": 414,
+    "cleaned_rows": 5158,
+    "cleaned_ham": 4516,
+    "cleaned_spam": 642
+  },
+  "split": {
+    "train_size": 3610,
+    "test_size": 1548,
+    "train_spam": 449,
+    "test_spam": 193,
+    "test_ratio": 0.3,
+    "random_state": 42,
+    "stratified": true
+  },
+  "majority_baseline_accuracy": 0.8753229974160207,
+  "tfidf_max_features": 5000,
+  "tuning": {
+    "method": "5-fold CV on training data only",
+    "scoring": "spam F1",
+    "best_params": {
+      "C": 10,
+      "class_weight": "balanced"
+    },
+    "cv_results": [
+      {
+        "C": 1,
+        "class_weight": "None",
+        "cv_spam_f1": 0.8142194515917007
+      },
+      {
+        "C": 1,
+        "class_weight": "balanced",
+        "cv_spam_f1": 0.9049401515887047
+      },
+      {
+        "C": 10,
+        "class_weight": "None",
+        "cv_spam_f1": 0.9039145023545283
+      },
+      {
+        "C": 10,
+        "class_weight": "balanced",
+        "cv_spam_f1": 0.9220933800903799
+      },
+      {
+        "C": 100,
+        "class_weight": "None",
+        "cv_spam_f1": 0.9137196177486558
+      },
+      {
+        "C": 100,
+        "class_weight": "balanced",
+        "cv_spam_f1": 0.9208487817853367
+      }
+    ]
+  },
+  "results": {
+    "logistic_regression": {
+      "accuracy": 0.9877260981912145,
+      "spam_precision": 0.9627659574468085,
+      "spam_recall": 0.9378238341968912,
+      "spam_f1": 0.9501312335958005,
+      "confusion_matrix": [
+        [
+          1348,
+          7
+        ],
+        [
+          12,
+          181
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.9911764705882353,
+          "recall": 0.9948339483394834,
+          "f1-score": 0.9930018416206261,
+          "support": 1355.0
+        },
+        "spam": {
+          "precision": 0.9627659574468085,
+          "recall": 0.9378238341968912,
+          "f1-score": 0.9501312335958005,
+          "support": 193.0
+        },
+        "accuracy": 0.9877260981912145,
+        "macro avg": {
+          "precision": 0.976971214017522,
+          "recall": 0.9663288912681873,
+          "f1-score": 0.9715665376082133,
+          "support": 1548.0
+        },
+        "weighted avg": {
+          "precision": 0.9876343329678894,
+          "recall": 0.9877260981912145,
+          "f1-score": 0.9876568627131381,
+          "support": 1548.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n         ham       0.99      0.99      0.99      1355\n        spam       0.96      0.94      0.95       193\n\n    accuracy                           0.99      1548\n   macro avg       0.98      0.97      0.97      1548\nweighted avg       0.99      0.99      0.99      1548\n"
+    },
+    "naive_bayes": {
+      "accuracy": 0.9573643410852714,
+      "spam_precision": 1.0,
+      "spam_recall": 0.6580310880829016,
+      "spam_f1": 0.79375,
+      "confusion_matrix": [
+        [
+          1355,
+          0
+        ],
+        [
+          66,
+          127
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.9535538353272344,
+          "recall": 1.0,
+          "f1-score": 0.9762247838616714,
+          "support": 1355.0
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.6580310880829016,
+          "f1-score": 0.79375,
+          "support": 193.0
+        },
+        "accuracy": 0.9573643410852714,
+        "macro avg": {
+          "precision": 0.9767769176636172,
+          "recall": 0.8290155440414508,
+          "f1-score": 0.8849873919308358,
+          "support": 1548.0
+        },
+        "weighted avg": {
+          "precision": 0.9593446039201567,
+          "recall": 0.9573643410852714,
+          "f1-score": 0.9534743747626386,
+          "support": 1548.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n         ham       0.95      1.00      0.98      1355\n        spam       1.00      0.66      0.79       193\n\n    accuracy                           0.96      1548\n   macro avg       0.98      0.83      0.88      1548\nweighted avg       0.96      0.96      0.95      1548\n"
+    }
+  }
+}
